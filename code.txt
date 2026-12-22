@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Strength Checker</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header>
+            <div class="logo">🔐</div>
+
+            <h1>Password Strength Checker</h1>
+
+            <p>
+                Check your password security instantly
+            </p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="card">
+
+            <h2>Check Your Password</h2>
+
+            <p class="description">
+                Enter a password below to analyse its strength.
+            </p>
+
+            <!-- Password Input -->
+            <label for="password">
+                Enter Password
+            </label>
+
+            <div class="input-group">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="new-password"
+                >
+
+                <button id="togglePassword" type="button">
+                    Show
+                </button>
+
+            </div>
+
+            <!-- Strength Result -->
+            <div class="strength-section">
+
+                <div class="strength-header">
+                    <span>Strength Level</span>
+
+                    <span id="strengthText">
+                        Not Checked
+                    </span>
+                </div>
+
+                <div class="progress-bar">
+
+                    <div id="progress"></div>
+
+                </div>
+
+                <p id="feedback">
+                    Enter a password to begin checking.
+                </p>
+
+            </div>
+
+            <!-- Requirements -->
+            <div class="requirements">
+
+                <h3>Password Requirements</h3>
+
+                <ul>
+
+                    <li id="length">
+                        ✗ At least 12 characters
+                    </li>
+
+                    <li id="uppercase">
+                        ✗ Uppercase letter
+                    </li>
+
+                    <li id="lowercase">
+                        ✗ Lowercase letter
+                    </li>
+
+                    <li id="number">
+                        ✗ Number
+                    </li>
+
+                    <li id="special">
+                        ✗ Special character
+                    </li>
+
+                    <li id="common">
+                        ✗ Avoid common passwords
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- Suggestions -->
+            <div class="suggestions">
+
+                <h3>Security Suggestions</h3>
+
+                <p id="suggestionsText">
+                    Suggestions will appear here.
+                </p>
+
+            </div>
+
+            <!-- Reset Button -->
+            <button id="resetButton" class="reset-button">
+                Reset
+            </button>
+
+        </div>
+
+        <!-- Footer -->
+        <footer>
+
+            <p>
+                🔒 Passwords are checked locally in your browser.
+            </p>
+
+            <p>
+                Password Strength Checker | Cybersecurity Project
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- Connect JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page Background */
+body {
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #080d1c,
+        #171b38,
+        #25164b
+    );
+
+    color: white;
+
+    min-height: 100vh;
+
+    padding: 30px 15px;
+}
+
+/* Main Container */
+.container {
+    max-width: 550px;
+    width: 100%;
+    margin: auto;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 55px;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #aeb6d0;
+    font-size: 14px;
+}
+
+/* Main Card */
+.card {
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.description {
+    color: #aeb6d0;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Input Label */
+label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+/* Password Input */
+.input-group {
+    display: flex;
+
+    background: #0d1428;
+
+    border: 1px solid #424c70;
+
+    border-radius: 9px;
+
+    overflow: hidden;
+}
+
+.input-group input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 15px;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    color: white;
+
+    font-size: 15px;
+}
+
+.input-group input::placeholder {
+    color: #8993ac;
+}
+
+/* Show Password Button */
+.input-group button {
+    background: #252f50;
+
+    border: none;
+
+    color: #8eb9ff;
+
+    padding: 0 18px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.input-group button:hover {
+    background: #35436d;
+}
+
+/* Strength Section */
+.strength-section {
+    margin-top: 28px;
+}
+
+.strength-header {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#strengthText {
+    font-weight: bold;
+    color: #b9c5df;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+
+    background: #303a55;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+
+    background: #ef4444;
+
+    border-radius: 20px;
+
+    transition: width 0.3s, background 0.3s;
+}
+
+#feedback {
+    color: #aeb6d0;
+
+    font-size: 13px;
+
+    margin-top: 12px;
+
+    line-height: 1.6;
+}
+
+/* Requirements */
+.requirements {
+    margin-top: 28px;
+}
+
+.requirements h3,
+.suggestions h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.requirements ul {
+    list-style: none;
+}
+
+.requirements li {
+    font-size: 14px;
+
+    color: #aeb6d0;
+
+    margin-bottom: 13px;
+
+    transition: color 0.2s;
+}
+
+/* Valid Requirement */
+.requirements li.valid {
+    color: #4ade80;
+}
+
+/* Suggestions Box */
+.suggestions {
+    background: rgba(75, 85, 130, 0.18);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 10px;
+
+    padding: 18px;
+
+    margin-top: 25px;
+}
+
+.suggestions h3 {
+    color: #8eb9ff;
+}
+
+#suggestionsText {
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: #c0c9dc;
+}
+
+/* Reset Button */
+.reset-button {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: linear-gradient(
+        90deg,
+        #6254dc,
+        #397ee9
+    );
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: opacity 0.2s;
+}
+
+.reset-button:hover {
+    opacity: 0.85;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+
+    color: #8e9ab5;
+
+    font-size: 12px;
+
+    line-height: 2;
+
+    margin-top: 25px;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 480px) {
+
+    .card {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .strength-header {
+        font-size: 12px;
+    }
+
+}
+
+
+
+
+
+/* =====================================
+   PASSWORD STRENGTH CHECKER
+   Main JavaScript Program
+===================================== */
+
+// Get HTML Elements
+
+const passwordInput =
+    document.getElementById("password");
+
+const togglePassword =
+    document.getElementById("togglePassword");
+
+const resetButton =
+    document.getElementById("resetButton");
+
+const strengthText =
+    document.getElementById("strengthText");
+
+const progress =
+    document.getElementById("progress");
+
+const feedback =
+    document.getElementById("feedback");
+
+const suggestionsText =
+    document.getElementById("suggestionsText");
+
+
+// Common Password List
+
+const commonPasswords = [
+    "password",
+    "password123",
+    "123456",
+    "123456789",
+    "qwerty",
+    "admin",
+    "welcome",
+    "letmein",
+    "iloveyou",
+    "abc123",
+    "111111",
+    "000000"
+];
+
+
+// Update Requirement Checklist
+
+function updateRequirement(id, condition) {
+
+    const element =
+        document.getElementById(id);
+
+    const originalText =
+        element.textContent.substring(2);
+
+    if (condition) {
+
+        element.classList.add("valid");
+
+        element.textContent =
+            "✓ " + originalText;
+
+    } else {
+
+        element.classList.remove("valid");
+
+        element.textContent =
+            "✗ " + originalText;
+
+    }
+
+}
+
+
+// Main Password Checking Function
+
+function checkPassword() {
+
+    const password = passwordInput.value;
+
+    // Reset when input is empty
+
+    if (password.length === 0) {
+
+        resetChecker();
+
+        return;
+
+    }
+
+
+    // Check Password Conditions
+
+    const hasLength =
+        password.length >= 12;
+
+    const hasUppercase =
+        /[A-Z]/.test(password);
+
+    const hasLowercase =
+        /[a-z]/.test(password);
+
+    const hasNumber =
+        /[0-9]/.test(password);
+
+    const hasSpecial =
+        /[^A-Za-z0-9]/.test(password);
+
+
+    // Check Common Passwords
+
+    const isCommon =
+        commonPasswords.includes(
+            password.toLowerCase()
+        );
+
+
+    // Update Requirement Checklist
+
+    updateRequirement("length", hasLength);
+
+    updateRequirement("uppercase", hasUppercase);
+
+    updateRequirement("lowercase", hasLowercase);
+
+    updateRequirement("number", hasNumber);
+
+    updateRequirement("special", hasSpecial);
+
+    updateRequirement("common", !isCommon);
+
+
+    // Calculate Password Score
+
+    let score = 0;
+
+    if (hasLength) score++;
+
+    if (password.length >= 16) score++;
+
+    if (hasUppercase) score++;
+
+    if (hasLowercase) score++;
+
+    if (hasNumber) score++;
+
+    if (hasSpecial) score++;
+
+
+    // Detect Predictable Patterns
+
+    const hasRepeatedCharacters =
+        /(.)\1{3,}/.test(password);
+
+    const hasSequence =
+        /(?:0123|1234|2345|3456|4567|5678|6789|9876|8765|7654|6543|5432|4321|abcd|bcde|cdef|qwerty)/i
+        .test(password);
+
+    const hasCommonWord =
+        /(password|admin|welcome|letmein|iloveyou)/i
+        .test(password);
+
+
+    // Strength Variables
+
+    let strength;
+
+    let percentage;
+
+    let color;
+
+    let message;
+
+
+    // Determine Password Strength
+
+    if (isCommon || hasCommonWord) {
+
+        strength = "Weak";
+
+        percentage = 15;
+
+        color = "#ef4444";
+
+        message =
+            "This password contains a common word.";
+
+    }
+
+    else if (
+        score <= 2 ||
+        hasRepeatedCharacters ||
+        hasSequence
+    ) {
+
+        strength = "Weak";
+
+        percentage = 25;
+
+        color = "#ef4444";
+
+        message =
+            "Your password needs improvement.";
+
+    }
+
+    else if (score <= 4) {
+
+        strength = "Medium";
+
+        percentage = 50;
+
+        color = "#f59e0b";
+
+        message =
+            "Your password is moderately strong.";
+
+    }
+
+    else if (score === 5) {
+
+        strength = "Strong";
+
+        percentage = 75;
+
+        color = "#3b82f6";
+
+        message =
+            "Good! Your password has several strong features.";
+
+    }
+
+    else {
+
+        strength = "Very Strong";
+
+        percentage = 100;
+
+        color = "#22c55e";
+
+        message =
+            "Excellent! Your password meets all basic checks.";
+
+    }
+
+
+    // Display Strength Result
+
+    strengthText.textContent = strength;
+
+    strengthText.style.color = color;
+
+    progress.style.width =
+        percentage + "%";
+
+    progress.style.background = color;
+
+    feedback.textContent = message;
+
+
+    // Generate Security Suggestions
+
+    let tips = [];
+
+
+    if (!hasLength) {
+
+        tips.push(
+            "Use at least 12 characters."
+        );
+
+    }
+
+    if (!hasUppercase) {
+
+        tips.push(
+            "Add uppercase letters."
+        );
+
+    }
+
+    if (!hasLowercase) {
+
+        tips.push(
+            "Add lowercase letters."
+        );
+
+    }
+
+    if (!hasNumber) {
+
+        tips.push(
+            "Include numbers."
+        );
+
+    }
+
+    if (!hasSpecial) {
+
+        tips.push(
+            "Include special characters."
+        );
+
+    }
+
+    if (isCommon || hasCommonWord) {
+
+        tips.push(
+            "Avoid commonly used words and passwords."
+        );
+
+    }
+
+    if (hasRepeatedCharacters) {
+
+        tips.push(
+            "Avoid repeated characters."
+        );
+
+    }
+
+    if (hasSequence) {
+
+        tips.push(
+            "Avoid predictable sequences."
+        );
+
+    }
+
+
+    // Display Suggestions
+
+    if (tips.length === 0) {
+
+        tips.push(
+            "Keep your password private."
+        );
+
+        tips.push(
+            "Use a unique password for each account."
+        );
+
+        tips.push(
+            "Consider using a password manager."
+        );
+
+    }
+
+
+    suggestionsText.textContent =
+        tips.map(tip => "• " + tip).join("\n");
+
+}
+
+
+// Reset Function
+
+function resetChecker() {
+
+    passwordInput.value = "";
+
+    const requirements = [
+        "length",
+        "uppercase",
+        "lowercase",
+        "number",
+        "special",
+        "common"
+    ];
+
+    requirements.forEach(id => {
+
+        const element =
+            document.getElementById(id);
+
+        element.classList.remove("valid");
+
+        element.textContent =
+            "✗ " + element.textContent.substring(2);
+
+    });
+
+
+    strengthText.textContent =
+        "Not Checked";
+
+    strengthText.style.color =
+        "#b9c5df";
+
+
+    progress.style.width = "0%";
+
+    progress.style.background =
+        "#ef4444";
+
+
+    feedback.textContent =
+        "Enter a password to begin checking.";
+
+
+    suggestionsText.textContent =
+        "Suggestions will appear here.";
+
+
+    passwordInput.type = "password";
+
+    togglePassword.textContent = "Show";
+
+}
+
+
+// Show and Hide Password
+
+togglePassword.addEventListener(
+    "click",
+    function () {
+
+        if (passwordInput.type === "password") {
+
+            passwordInput.type = "text";
+
+            togglePassword.textContent = "Hide";
+
+        } else {
+
+            passwordInput.type = "password";
+
+            togglePassword.textContent = "Show";
+
+        }
+
+    }
+);
+
+
+// Check Password While Typing
+
+passwordInput.addEventListener(
+    "input",
+    checkPassword
+);
+
+
+// Reset Button Event
+
+resetButton.addEventListener(
+    "click",
+    resetChecker
+);
