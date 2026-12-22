@@ -1,0 +1,58 @@
+# PROJECT REPORT
+## PASSWORD STRENGTH CHECKER
+
+### 1. ABSTRACT
+The Password Strength Checker is a web-based cybersecurity application developed using HTML, CSS and JavaScript. It checks password strength and provides suggestions to improve password security.
+
+### 2. INTRODUCTION
+Passwords are important for protecting online accounts and personal information. Weak passwords can make accounts vulnerable. This project helps users understand password security by checking password characteristics.
+
+### 3. OBJECTIVES
+- To check password strength.
+- To identify weak passwords.
+- To improve password security awareness.
+- To provide suggestions for creating strong passwords.
+
+### 4. TECHNOLOGIES USED
+- **HTML:** Creates the webpage structure.
+- **CSS:** Designs the user interface.
+- **JavaScript:** Checks password strength and updates results.
+
+### 5. SYSTEM FEATURES
+- Password input field.
+- Show and hide password option.
+- Live strength checking.
+- Uppercase and lowercase letter validation.
+- Number and special character validation.
+- Common password detection.
+- Security suggestions.
+
+### 6. WORKING PRINCIPLE
+The user enters a password in the application. JavaScript checks its length, character types and common patterns. Based on these conditions, the application displays a strength level such as Weak, Medium, Strong or Very Strong. It also provides suggestions for improvement.
+
+### 7. ADVANTAGES
+- Easy to use.
+- Provides instant results.
+- Improves password security awareness.
+- Works in a web browser.
+- Does not require a server.
+
+### 8. APPLICATIONS
+- Cybersecurity education.
+- Password security awareness.
+- Web development learning.
+- Basic password evaluation.
+
+### 9. FUTURE ENHANCEMENTS
+- Add a random password generator.
+- Improve common password detection.
+- Add password entropy estimation.
+- Improve the user interface.
+
+### 10. CONCLUSION
+The Password Strength Checker successfully demonstrates basic password security evaluation using HTML, CSS and JavaScript. It helps users understand password strength and encourages better password practices.
+
+### 11. REFERENCES
+- https://developer.mozilla.org/
+- https://www.w3schools.com/
+- https://github.com/
